@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #203B30;
+  --forest-dark: #182A23;
+  --chalk: #F1EBDD;
+  --hero-chalk: #EDE7D9;
+  --hero-ink: #243B30;
+  --chalk-soft: #F7F3EA;
+  --reed: #A3A56F;
+  --terracotta: #A85F43;
+  --river: #789795;
+  --sand: #DFD5C0;
+  --earth: #292A21;
+}
+
+@theme inline {
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+
+  --color-forest: #203B30;
+  --color-forest-dark: #182A23;
+  --color-chalk: #F1EBDD;
+  --color-hero-chalk: #EDE7D9;
+  --color-chalk-soft: #F7F3EA;
+  --color-reed: #A3A56F;
+  --color-terracotta: #A85F43;
+  --color-river: #789795;
+  --color-sand: #DFD5C0;
+  --color-earth: #292A21;
+
+  --color-background: #F1EBDD;
+  --color-foreground: #203B30;
+  --color-muted: #E3DAC8;
+  --color-muted-foreground: #545D53;
+  --color-primary: #203B30;
+  --color-primary-foreground: #F1EBDD;
+  --color-accent: #A85F43;
+  --color-accent-foreground: #F1EBDD;
+  --color-border: rgba(32, 59, 48, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: #EDE7D9;
+    color: #203B30;
+    overflow-x: clip;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #F1EBDD;
+    color: #203B30;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background-color: #A85F43;
+    color: #F1EBDD;
+  }
+}
