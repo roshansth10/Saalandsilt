@@ -34,7 +34,7 @@ export function SaalSiltWordmark({
         className={cn(
           "w-auto object-contain",
           isLightLogo && "mix-blend-lighten",
-          isFooter ? "h-20 sm:h-24" : "h-12",
+          isFooter ? "h-16 sm:h-20" : "h-12",
         )}
       />
       {showSubtitle ? (
