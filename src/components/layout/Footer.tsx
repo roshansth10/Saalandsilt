@@ -31,7 +31,7 @@ export function Footer() {
               }}
               className="inline-block"
             >
-              <SaalSiltWordmark tone="chalk" size="footer" showSubtitle />
+              <SaalSiltWordmark tone="chalk" size="footer" />
             </Link>
             <p className="mt-5 max-w-sm text-[15px] leading-[1.65] text-[#F1EBDD]/78">
               A contemporary wilderness retreat concept rooted in the Sal forests,

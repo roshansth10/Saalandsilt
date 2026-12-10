@@ -64,16 +64,13 @@ export function ApertureHero() {
           length={2.2}
           className="[--aperture-accent-ink:#F1EBDD] [--aperture-accent:#A85F43] [--aperture-font:var(--font-display)] [--aperture-ground:#EDE7D9] [--aperture-ink:#243B30] [--aperture-opening:#D6C5A7] dark:[--aperture-ground:#EDE7D9] dark:[--aperture-ink:#243B30] dark:[--aperture-opening:#D6C5A7]"
         >
-          {/* Layer 2A — Introductory Label & Swapping Headline (visible before scroll, dissolves cleanly) */}
+          {/* Layer 2A — Centered Swapping Phrase (visible before scroll, dissolves cleanly) */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-24 z-4 mx-auto flex max-w-7xl items-center justify-between px-8"
+            className="pointer-events-none absolute inset-x-0 top-28 z-4 mx-auto flex max-w-7xl justify-center px-8 sm:top-32"
             style={{ opacity: "clamp(0, 1 - var(--e, 0) * 2.4, 1)" } as React.CSSProperties}
           >
-            <p className="hero-stagger font-sans text-xs font-medium tracking-[0.06em] text-[#A85F43]">
-              Chitwan, Nepal
-            </p>
-            <div className="hero-stagger font-display text-lg text-[#243B30]/85">
-              <SwappingText align="left" />
+            <div className="hero-stagger font-display text-lg text-[#243B30]/85 sm:text-xl">
+              <SwappingText align="center" />
             </div>
           </div>
 
@@ -179,11 +176,8 @@ export function ApertureHero() {
 
       {/* Mobile Clean Immediate Layout (< 768px) */}
       <section className="bg-[#EDE7D9] px-5 pb-12 pt-28 text-[#243B30] md:hidden">
-        <p className="font-sans text-xs font-medium tracking-[0.06em] text-[#A85F43]">
-          Chitwan, Nepal
-        </p>
-        <div className="mt-2 font-display text-lg text-[#243B30]/85">
-          <SwappingText align="left" />
+        <div className="flex justify-center font-display text-lg text-[#243B30]/85">
+          <SwappingText align="center" />
         </div>
         <h1 className="mt-4 font-display text-[2.75rem] font-normal leading-[1.03] tracking-[-0.025em] text-[#243B30]">
           A slower way into the wild.

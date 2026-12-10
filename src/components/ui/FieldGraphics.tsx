@@ -10,8 +10,8 @@ interface SaalSiltWordmarkProps {
 }
 
 /**
- * Resort emblem & wordmark ("Saal and Silt RESORT") rendered from the trimmed transparent PNG
- * with a clean warm-chalk plate when positioned over dark surfaces.
+ * Resort logo ("Saal and Silt") switching cleanly between dark-on-light and light-on-dark
+ * cropped transparent PNG variants with zero background box or extra padding.
  */
 export function SaalSiltWordmark({
   tone = "forest",
@@ -20,37 +20,23 @@ export function SaalSiltWordmark({
   className,
 }: SaalSiltWordmarkProps) {
   const isFooter = size === "footer";
-  const isDarkSurface = tone === "chalk" || isFooter;
+  const isLightLogo = tone === "chalk" || isFooter;
   const subClass = tone === "chalk" ? "text-[#F1EBDD]/75" : "text-[#243B30]/75";
 
   return (
     <span className={cn("inline-flex flex-col items-start leading-none select-none", className)}>
-      <span
+      <Image
+        src={isLightLogo ? "/images/saalsilt-footer-logo.png" : "/images/saalsilt-logo.png"}
+        alt="Saal & Silt"
+        width={800}
+        height={isLightLogo ? 419 : 407}
+        priority
         className={cn(
-          "inline-flex items-center justify-center transition-colors duration-300",
-          isFooter
-            ? "rounded-[3px] bg-[#F1EBDD] px-4 py-2.5"
-            : isDarkSurface
-              ? "rounded-[3px] bg-[#F1EBDD]/95 px-2.5 py-1 shadow-xs"
-              : "",
+          "w-auto object-contain",
+          isLightLogo && "mix-blend-lighten",
+          isFooter ? "h-20 sm:h-24" : "h-12",
         )}
-      >
-        <Image
-          src="/images/saal-silt-logo.png"
-          alt="Saal and Silt Resort"
-          width={1381}
-          height={704}
-          priority
-          className={cn(
-            "w-auto object-contain",
-            isFooter
-              ? "h-[76px] sm:h-[84px]"
-              : isDarkSurface
-                ? "h-[40px] sm:h-[44px]"
-                : "h-[46px] sm:h-[50px]",
-          )}
-        />
-      </span>
+      />
       {showSubtitle ? (
         <span className={cn("mt-2 font-sans text-xs tracking-[0.06em]", subClass)}>
           Chitwan, Nepal

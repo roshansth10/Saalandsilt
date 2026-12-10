@@ -16,6 +16,87 @@ interface OliverParallaxProps {
 }
 
 const ASPECTS = ["aspect-[3/4]", "aspect-[4/3]", "aspect-[5/4]"] as const;
+const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
+
+interface ArchivePlateCardProps {
+  photo: ChitwanPlate;
+  aspectClass: string;
+  sizes: string;
+  delay?: number;
+  prefersReducedMotion: boolean;
+  className?: string;
+  onSelect: () => void;
+}
+
+/**
+ * Single Visual Archive plate with viewport fade-up + upward clip reveal and subtle scale settle.
+ */
+function ArchivePlateCard({
+  photo,
+  aspectClass,
+  sizes,
+  delay = 0,
+  prefersReducedMotion,
+  className,
+  onSelect,
+}: ArchivePlateCardProps) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-label={`Open ${photo.caption}`}
+      className={cn(
+        "group flex w-full cursor-pointer flex-col text-left focus-visible:outline-2 focus-visible:outline-[#A85F43]",
+        className,
+      )}
+    >
+      <motion.div
+        className="flex w-full flex-col will-change-[transform,opacity]"
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.14 }}
+        transition={{ duration: 0.85, delay, ease: REVEAL_EASE }}
+      >
+        <motion.div
+          className={cn(
+            "relative w-full overflow-hidden rounded-[2px] bg-[#203B30] will-change-[clip-path]",
+            aspectClass,
+          )}
+          initial={
+            prefersReducedMotion ? false : { clipPath: "inset(12% 0% 0% 0%)" }
+          }
+          whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+          viewport={{ once: true, amount: 0.14 }}
+          transition={{ duration: 0.9, delay, ease: REVEAL_EASE }}
+        >
+          <motion.div
+            className="relative size-full will-change-transform"
+            initial={prefersReducedMotion ? false : { scale: 1.07 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true, amount: 0.14 }}
+            transition={{ duration: 1.05, delay, ease: REVEAL_EASE }}
+          >
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes={sizes}
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          </motion.div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#182A23]/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+          <span className="pointer-events-none absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-[2px] border border-[#F1EBDD]/40 bg-[#182A23]/80 text-[#F1EBDD] opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+            <Expand size={14} strokeWidth={1.6} />
+          </span>
+        </motion.div>
+        <p className="mt-3.5 text-[15px] leading-[1.45] text-[#F1EBDD]/88 transition-colors group-hover:text-[#F1EBDD]">
+          {photo.caption}
+        </p>
+        <p className="mt-0.5 text-[13px] text-[#F1EBDD]/55">{photo.location}</p>
+      </motion.div>
+    </button>
+  );
+}
 
 function ParallaxColumn({
   items,
@@ -23,6 +104,7 @@ function ParallaxColumn({
   y,
   offsetClass,
   columnIndex,
+  prefersReducedMotion,
   onSelect,
 }: {
   items: readonly ChitwanPlate[];
@@ -30,6 +112,7 @@ function ParallaxColumn({
   y: MotionValue<number>;
   offsetClass: string;
   columnIndex: number;
+  prefersReducedMotion: boolean;
   onSelect: (index: number) => void;
 }) {
   return (
@@ -42,36 +125,15 @@ function ParallaxColumn({
         const aspectClass = ASPECTS[(idx + columnIndex) % ASPECTS.length];
 
         return (
-          <button
+          <ArchivePlateCard
             key={photo.id}
-            type="button"
-            onClick={() => onSelect(globalIndex >= 0 ? globalIndex : 0)}
-            aria-label={`Open ${photo.caption}`}
-            className="group flex w-full cursor-pointer flex-col text-left focus-visible:outline-2 focus-visible:outline-[#A85F43]"
-          >
-            <div
-              className={cn(
-                "relative w-full overflow-hidden rounded-[2px] bg-[#203B30]",
-                aspectClass,
-              )}
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(max-width: 768px) 92vw, 31vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#182A23]/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <span className="pointer-events-none absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-[2px] border border-[#F1EBDD]/40 bg-[#182A23]/80 text-[#F1EBDD] opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
-                <Expand size={14} strokeWidth={1.6} />
-              </span>
-            </div>
-            <p className="mt-3.5 text-[15px] leading-[1.45] text-[#F1EBDD]/88 transition-colors group-hover:text-[#F1EBDD]">
-              {photo.caption}
-            </p>
-            <p className="mt-0.5 text-[13px] text-[#F1EBDD]/55">{photo.location}</p>
-          </button>
+            photo={photo}
+            aspectClass={aspectClass}
+            sizes="(max-width: 768px) 92vw, 31vw"
+            delay={columnIndex * 0.08}
+            prefersReducedMotion={prefersReducedMotion}
+            onSelect={() => onSelect(globalIndex >= 0 ? globalIndex : 0)}
+          />
         );
       })}
     </motion.div>
@@ -81,7 +143,7 @@ function ParallaxColumn({
 /**
  * Skiper UI #30 Oliver Parallax:
  * 3 opposing-speed vertical columns, 9 unique Chitwan photos (zero repetition),
- * generous breathing room, 15px captions, restrained ClickEffect, and Lightbox.
+ * generous breathing room, fade-up image reveals, 15px captions, restrained ClickEffect, and Lightbox.
  */
 export function OliverParallax({ photos }: OliverParallaxProps) {
   const galleryRef = useRef<HTMLDivElement | null>(null);
@@ -137,6 +199,7 @@ export function OliverParallax({ photos }: OliverParallaxProps) {
               y={y1}
               offsetClass="mt-8"
               columnIndex={0}
+              prefersReducedMotion={prefersReducedMotion}
               onSelect={openLightbox}
             />
             <ParallaxColumn
@@ -145,6 +208,7 @@ export function OliverParallax({ photos }: OliverParallaxProps) {
               y={y2}
               offsetClass="-mt-4"
               columnIndex={1}
+              prefersReducedMotion={prefersReducedMotion}
               onSelect={openLightbox}
             />
             <ParallaxColumn
@@ -153,6 +217,7 @@ export function OliverParallax({ photos }: OliverParallaxProps) {
               y={y3}
               offsetClass="mt-16"
               columnIndex={2}
+              prefersReducedMotion={prefersReducedMotion}
               onSelect={openLightbox}
             />
           </div>
@@ -161,35 +226,15 @@ export function OliverParallax({ photos }: OliverParallaxProps) {
         {/* Mobile Adapted Gallery */}
         <div className="grid grid-cols-1 gap-10 px-5 py-8 md:hidden">
           {photos.map((photo, index) => (
-            <button
+            <ArchivePlateCard
               key={photo.id}
-              type="button"
-              onClick={() => openLightbox(index)}
-              aria-label={`Open ${photo.caption}`}
-              className={cn(
-                "group flex flex-col text-left",
-                index % 2 === 1 ? "pl-5" : "pr-5",
-              )}
-            >
-              <div
-                className={cn(
-                  "relative w-full overflow-hidden rounded-[2px] bg-[#203B30]",
-                  index % 2 === 0 ? "aspect-[4/3]" : "aspect-[4/5]",
-                )}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="90vw"
-                  className="object-cover"
-                />
-              </div>
-              <p className="mt-3 text-[15px] leading-[1.45] text-[#F1EBDD]/90">
-                {photo.caption}
-              </p>
-              <p className="mt-0.5 text-[13px] text-[#F1EBDD]/55">{photo.location}</p>
-            </button>
+              photo={photo}
+              aspectClass={index % 2 === 0 ? "aspect-[4/3]" : "aspect-[4/5]"}
+              sizes="90vw"
+              prefersReducedMotion={prefersReducedMotion}
+              className={index % 2 === 1 ? "pl-5" : "pr-5"}
+              onSelect={() => openLightbox(index)}
+            />
           ))}
         </div>
       </ClickEffect>
